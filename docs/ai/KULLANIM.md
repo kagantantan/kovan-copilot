@@ -2,12 +2,14 @@
 
 Kovan'ın yalın akışının ve mimari komitenin GitHub Copilot'a taşınmış hali. İşi sen iş diliyle anlatırsın; şef onu aşamalara böler, her aşamayı sınırı belli bir agent yürütür, karar anlarında sana gelir.
 
+Copilot'u ilk kez kullanıyorsan önce [ILK-GUN.md](ILK-GUN.md) dosyasını izle: kurulum, sohbeti açma, agent seçme, adım adım.
+
 ## Kurulum
 
 1. Bu klasördeki `.github/` ve `docs/ai/` klasörlerini çalışacağın reponun köküne kopyala. Repoda zaten `.github/copilot-instructions.md` varsa üzerine yazma; iki dosyayı birleştir.
 2. IDE'de Copilot Chat'i aç, agent seçicide `sef`, `kesif`, `komite`, `mimar` ve diğerlerinin göründüğünü kontrol et. JetBrains'te: Copilot Chat panelinde ayarlar simgesi → Customizations.
 3. Görünmüyorsa: custom agent, prompt dosyası ve subagent özellikleri IDE eklentisinde önizleme olabilir; eklenti ayarlarından açılmaları gerekebilir. Kurum politikası kapatmışsa "Yedek yol" bölümüne bak.
-4. İlk komut: `/repo-tani`. Çıkan `docs/ai/proje-haritasi.md` dosyasını oku, yanlışları düzelt, "Belirsizler"i cevapla. Bütün agent'lar bu dosyaya dayanır; on dakikanı buraya ver.
+4. İlk komut: `/repo-tani` (komut çalışmıyorsa `kesif`'i seç ve "`.github/prompts/repo-tani.prompt.md` dosyasındaki görevi yap" yaz). Çıkan `docs/ai/proje-haritasi.md` dosyasını oku, yanlışları düzelt, "Belirsizler"i cevapla. Bütün agent'lar bu dosyaya dayanır; on dakikanı buraya ver.
 5. Deneme: `/soru` ile iyi bildiğin bir akışı sor. Atıflar doğru yere gidiyorsa kurulum tamam.
 
 ## Komutlar
@@ -22,7 +24,7 @@ Kovan'ın yalın akışının ve mimari komitenin GitHub Copilot'a taşınmış 
 | `/komite <soru>` | Mimari fikir almak | Uzman bakışları ve sentez |
 | `/java25 <kapsam>` | Sürüm geçişi planı | Envanter, geçiş planı, ADR'ler |
 
-Komut yerine agent seçicide `sef`'i seçip işi düz cümleyle de anlatabilirsin; türü şef belirler.
+Komutlar kısayoldur ve her ortamda çalışmayabilir: IntelliJ'de önizleme özelliğidir; VS Code'da yalnızca Şubat 2027'de kaldırılacak "Local" oturum türünde çalışır. Her zaman çalışan yol, agent seçicide `sef`'i (soru için `kesif`'i, fikir için `komite`'yi) seçip işi düz cümleyle anlatmaktır; türü şef belirler.
 
 ## Akış
 
