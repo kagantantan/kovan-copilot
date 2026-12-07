@@ -1,0 +1,50 @@
+KOVAN COPILOT - MIGRATION SETI - KURULUM (2026-12-07, surum 2)
+
+Ne yapar: bir Spring Batch'i (ya da mikroservisi) hesap bazinda calisan
+yeni bir mikroservise cevirir. Yeni servis veritabanina yazmaz; kaynagin
+o hesap icin yazacagi degisiklikleri (INSERT, UPDATE, DELETE) yanit
+olarak doner. Dogrulugu "golden set" gosterir: historik tablolardan
+cikarilip dondurulmus gercek vakalar.
+
+Klasorler:
+  kaynak : tasinacak proje        (yalnizca okunur)
+  ornek  : hexagonal ornek repo   (yalnizca okunur; istege bagli)
+  hedef  : yeni projen            (yazilan tek yer)
+
+KURULUM
+1. Bu zip'i ac.
+2. Icindeki ".github", "docs", "golden", "scripts" ve "reports"
+   klasorlerini YENI PROJENIN en ust klasorune kopyala. Yeni proje bos
+   olabilir; git yoksa "git init".
+   (".github" gizli gorunebilir: Windows'ta Gorunum > Gizli ogeler.)
+3. Klasorleri VS Code'a ver:
+   Yol A: File > Add Folder to Workspace ile hepsini ayni pencereye ekle.
+   Yol B (A calismazsa): kaynagi ve ornegi yeni projenin icine
+          "_kaynak" ve "_ornek" adiyla kopyala, ikisini .gitignore'a
+          ekle, VS Code'da yalnizca yeni projeyi ac.
+4. Ctrl+Shift+P > "Developer: Reload Window".
+   Agent listesinde 7 ad gorunmeli: migration-sef, migration-analist,
+   migration-golden, migration-mimar, migration-yazilimci,
+   migration-test, migration-triage.
+5. Yeni sohbet: oturum turu "Copilot"; calisma yeri yeni proje
+   ("New Worktree" degil); model "Auto" degil, Claude Opus ya da
+   Sonnet (kurum kodu icin onayli olani).
+6. "migration-sef"i sec ve yaz:
+   Migration baslat. Kaynak: <klasor>. Ornek: <klasor ya da "yok">.
+   Hedef: bu proje.
+
+SENIN ELLE YAPACAKLARIN
+- Veritabanina yalnizca sen dokunursun. Agent'lar baglanmaz.
+- Faz 2: agent'in yazdigi sorgulari sen kosar, cikan dosyalari
+  "golden" klasorune koyarsin (scripts/golden/BENIOKU.md).
+- Faz 5: ayni vakalari gercek test semasina karsi bir kez sen kosarsin
+  (reports/BENIOKU.md).
+- Sef uc kapida durup sana sorar: harita, golden, kabul.
+- Commit ve push her zaman sende.
+
+DEVAMI: docs/migration/BASLA.md
+  Kim ne yazar, kapilarda neye bakilir, ilk deneme icin kodlu kontrol
+  listesi (G1-G16) ve sonucu proje icerigi yazmadan bildirme.
+
+Bu set genel ekip setiyle (sef, kesif ...) ayni repoda durabilir;
+dosya adlari cakismaz.

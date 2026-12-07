@@ -1,0 +1,14 @@
+# Karsilastirma kurallari. Taslagi migration-golden yazar; KAPI 2'den sonra
+# yalnizca kullanici degistirir.
+defaults:
+  numeric: exact            # tolerans yok: BigDecimal.compareTo == 0
+  order_sensitive: false    # satirlar is anahtariyla eslesir, sira onemsiz
+  ignore_columns: []        # teknik kolonlar: kimlik, audit, kosu numarasi
+tables: {}
+# Ornek (sahte adlar):
+# tables:
+#   CIKTI_TABLO_1:
+#     business_key: [ANAHTAR_KOLON, TARIH_KOLON]
+#   CIKTI_TABLO_2:
+#     business_key: [ANAHTAR_KOLON]
+# Tolerans yalnizca kullanicinin karariyla, kolon bazinda eklenir.
