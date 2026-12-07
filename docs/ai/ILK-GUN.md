@@ -17,14 +17,8 @@ Senin yapacağın tek şey: sohbet penceresinde bir agent seçmek ve derdini Tü
 
 ## Adım 1: dosyaları çalışacağın repoya koy
 
-1. Kiti indir (bir kez):
-
-   ```bash
-   git clone https://github.com/kagantantan/kovan-copilot.git
-   ```
-
-   Repo özeldir; kendi GitHub hesabınla giriş ister. Banka bilgisayarı kişisel hesabına izin vermiyorsa GitHub'da repo sayfasından **Code → Download ZIP** ile indir ya da repoyu geçici olarak herkese açık yap.
-2. İndirdiğin klasörün içindeki `.github` ve `docs` klasörlerini, çalışacağın projenin **en üst klasörüne** (içinde `pom.xml` ya da `build.gradle` olan yer) kopyala. Dosya gezgininden sürükle bırak yeter.
+1. Kiti al (bir kez): sana verilen zip'i bir klasöre aç. Ekibin bir kit reposu varsa oradan da indirebilirsin; adresini kiti veren kişiden al.
+2. Açtığın klasörün içindeki `.github` ve `docs` klasörlerini, çalışacağın projenin **en üst klasörüne** (içinde `pom.xml` ya da `build.gradle` olan yer) kopyala. Dosya gezgininden sürükle bırak yeter.
    - `.github` nokta ile başladığı için gizli görünebilir: Windows'ta Görünüm → Gizli öğeler; Mac'te `Cmd+Shift+.`.
    - Projede zaten `.github` klasörü varsa içine ekle, üzerine yazma.
 3. Kontrol: projenin kökünde `.github/agents/sef.agent.md` dosyası var mı? Varsa bu adım bitti.
@@ -52,6 +46,11 @@ BT bunu senin için yapmış olabilir; sağ kenarda Copilot simgesi varsa Adım 
 - **VS Code:** başlık çubuğundaki sohbet simgesine tıkla.
 
 Altta bir yazı kutusu göreceksin. Her şey orada olur.
+
+VS Code'da yeni sohbet açarken iki seçim görebilirsin:
+
+- **Oturum türü:** `Copilot`'u seç. `Local` türü Şubat 2027'de kaldırılıyor.
+- **Çalışma yeri:** `Current folder`'ı seç. `New worktree` projenin ayrı bir kopyasında çalışır; o kopyada commit etmediğin dosyalar (kit dosyaları dahil) olmaz, agent'lar listede görünmez.
 
 ## Adım 4: ilk soru (agent seçmeden)
 
@@ -117,11 +116,13 @@ Görünmüyorsa:
    | "İş kartı hazır" | Kabul ölçütlerini oku. Doğruysa "onaylıyorum" yaz; değilse neyin değişeceğini yaz. |
    | "Teknik plan hazır" (yalnızca orta ve büyük işte) | ADR'deki kararı oku, onayla ya da itiraz et. |
    | "Teslim hazır" | Değişen dosyalara ve test sonucuna bak. "Kabul" yaz ya da notunla geri gönder. |
+   | "Bu işten şu dersler çıktı" | Her ders için "kabul" ya da "at" yaz. Kabul ettiklerin ekibin dersler dosyasına girer ve sonraki sohbetlerde okunur. |
 
 4. Arada Copilot senden izin ister:
    - **Komut çalıştırma izni:** test komutunu koşmadan önce sorar. Komutu oku; onaylı test komutuysa izin ver. Tanımadığın bir komutsa reddet ve ne olduğunu sor.
    - **Dosya değişikliği:** agent'ın yaptığı her değişikliği kabul edebilir ya da geri alabilirsin. VS Code'da **Keep / Undo** düğmeleri; IntelliJ'de değişiklikler dosya bazında gösterilir.
 5. Hiçbir agent commit ya da push yapmaz. Değişiklikleri git'te kendin inceler, kendin commit'lersin.
+6. İş bitince `docs/ai/isler/<iş adı>/retro.md` dosyasını aç: nerede takılındığını ve senin neyi düzelttiğini görürsün. Dosya yoksa şefe "retro yaz" de.
 
 ## Sık kullanacağın üç hareket
 
@@ -131,7 +132,7 @@ Görünmüyorsa:
 
 ## `/komut` kısayolları
 
-Sohbete `/hata`, `/ozellik`, `/soru`, `/test-veri`, `/komite`, `/java25`, `/repo-tani` yazmak, agent seçip aynı işi düz cümleyle anlatmanın kısa yoludur. Çalışırsa kullan; çalışmazsa önemseme:
+Sohbete `/hata`, `/ozellik`, `/soru`, `/test-veri`, `/uc4`, `/komite`, `/java25`, `/repo-tani`, `/retro`, `/ders-bakimi` yazmak, agent seçip aynı işi düz cümleyle anlatmanın kısa yoludur. Çalışırsa kullan; çalışmazsa önemseme:
 
 - IntelliJ'de önizleme özelliğidir, açık olmayabilir.
 - VS Code'da yalnızca "Local" oturum türünde çalışır ve o tür Şubat 2027'de kaldırılıyor.
@@ -157,6 +158,6 @@ Agent modundaki her istek planındaki AI kredisinden harcar. Şef bir işte bir�
 1. Gün 1: Adım 1–7. Yalnızca soru sor, kod değiştirme.
 2. Gün 2: iyi bildiğin bir endpoint için `sef` ile "test-veri" işi (senaryo ve veri talebi çıkar; kod değişmez). Çıkan belgeleri kendi bilginle karşılaştır.
 3. Gün 3: küçük, gerçek bir hata.
-4. Bir agent aynı yanlışı ikinci kez yaptığında kuralı ilgili `.md` dosyasına ekle. Dosyalar senin; düzenleyerek iyileşirler.
+4. Her işin sonunda şefin sorduğu ders adaylarına cevap ver; hafta sonunda `sef`'e "dersleri gözden geçir" de. Bir agent aynı yanlışı ikinci kez yaptığında kuralı ilgili `.md` dosyasına ekle. Dosyalar senin; düzenleyerek iyileşirler.
 
 Akışın ayrıntısı, kapılar ve sorun giderme: [KULLANIM.md](KULLANIM.md).

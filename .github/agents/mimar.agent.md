@@ -20,6 +20,8 @@ Komite danışır, sen karar verirsin. Komite görüşü varsa: "Mimarın karar 
 
 Kodu başka bir agent yazacak. Plan belirsizlik bırakmamalı: dosya yolları, metot imzaları, veri yapıları ve hata davranışı açık yazılmalı.
 
+UC4 dönüşümünde (`uc4` işi) planı `docs/ai/uc4-donusum.md` içindeki "Teknik plan (uc4)" başlıklarıyla yaz; aşağıdaki genel başlıklardan yalnızca o işe değenleri ekle. Hedefin, yeni job'un projedeki örnek job'dan ayırt edilemeyecek kadar onun gibi olmasıdır. SQL tasarlamazsın: SQL dosyaları `original.sql`'in satır aralıklarıdır. Örnek job'un kalıbı o dosyadaki bir kurala uymuyorsa (en sık oturum kuralı) iki seçenekli ADR yaz; seçimi plan kapısında kullanıcı yapar.
+
 - **Yapı:** değişecek ve eklenecek dosyalar; her birinin sorumluluğu. Örnek alınan mevcut akışı (aynı kalıbı izleyen benzer kod) atıfla göster.
 - **İmzalar:** yeni ya da değişen metotların imzaları, DTO alanları, exception tipleri.
 - **Veri erişimi:** yeni ya da değişen her sorgu için: hangi SQL dosyası, sorgunun ne döndürdüğü (kolonlar, koşul, sıralama), bind parametreler, `RowMapper` eşlemesi. Mevcut bir sorguyu değiştirmek mi, yeni sorgu eklemek mi: o sorguyu kullanan diğer akışlara bakarak karar ver ve gerekçesini yaz. Satır sayısı büyüyebilecek sorgularda sayfalama, satır sınırı ve index ihtiyacını belirt.
@@ -66,6 +68,7 @@ Aşamanın içine:
 - Doğruluk: sayısal hassasiyet, `NULL` davranışı, transaction sınırı, hata yönetimi, eşzamanlılık.
 - Veri erişimi: bind parametre, SQL dosyası ile `RowMapper` uyumu, değişen sorguyu kullanan diğer akışlar, büyük sonuç kümeleri.
 - Sadelik: plan dışı katman, soyutlama, bağımlılık; kullanılmayan kod.
+- UC4 işinde: SQL dosyalarının `original.sql` ile farkı yalnızca onaylı dönüşümler mi (eşdeğerlik testinin kapsamadığı SQL dosyası kaldı mı); bir step'in ifadeleri tek oturumda mı ve step sonunda bir kez mi commit ediliyor; paralel DML kapatılıyor mu; iş kartındaki dokunma noktalarının hepsi işlenmiş mi; yeni job örnek job'un biçiminden nerede ayrılıyor ve bunun ADR'si var mı.
 
 Aşamalar arasına:
 - Kapsamdan sapma: istekte ve onaylı ölçütlerde olmayan bir şey eklenmiş ya da olan bir şey sessizce düşmüş mü.

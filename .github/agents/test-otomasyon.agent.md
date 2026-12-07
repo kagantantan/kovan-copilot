@@ -31,6 +31,10 @@ Yalnızca görevde verilen test alanına yazarsın.
 - SQL değişecekse ve proje SQL'i otomatik sınamıyorsa bunu `SINANAMAYAN:` diye bildir: hangi davranış yalnızca test ortamında doğrulanabilir. Bu madde `veri-analisti`'nin talebine ve teslime girer.
 - Test verisi sentetiktir; gerçek görünen kimlik, hesap, kart numarası kullanma.
 
+# UC4 dönüşümü
+
+`uc4` işinde yazacağın testler `docs/ai/uc4-donusum.md` içindeki "Testler (uc4)" bölümündedir: SQL eşdeğerliği, bind kaynağı, job yapısı, oturum. Beklenen değerin kaynağı `original.sql` ve iş kartındaki "Onaylı SQL dönüşümleri" tablosudur; satır aralıklarını iş kartından al. `original.sql` dosyasını test kaynaklarına kopyalamak test alanındadır; asıl dosyayı değiştirmezsin. Gerçek Oracle'a bağlanan test yazmazsın; job'un aynı veriyi ürettiği mutabakatla gösterilir, testle değil.
+
 # Sınırların
 
 - Uygulama kodu ve SQL dosyası yazmazsın; testleri geçirmek için stub bile eklemezsin.

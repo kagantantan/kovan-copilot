@@ -10,7 +10,7 @@ Sonraki bütün işlerin dayanacağı proje haritasını çıkar. Bu görevde i�
 ## Bakılacaklar
 
 1. **Build ve sürüm:** build aracı, modüller, Java derleme hedefi (her modül için), Spring Boot sürümü, derleyici ve JVM bayrakları. Derleme, testleri çalıştırma (tümü, tek modül, tek sınıf, tek test) ve uygulamayı lokalde ayağa kaldırma komutları.
-2. **Giriş noktaları:** REST ve SOAP endpoint'leri, mesaj dinleyicileri, zamanlanmış işler, batch'ler.
+2. **Giriş noktaları:** REST ve SOAP endpoint'leri, mesaj dinleyicileri, zamanlanmış işler, batch'ler. Batch job'lar için ayrıca: her job'un tanımlandığı sınıf, nasıl kaydedildiği ve dışarıdan nasıl tetiklendiği (çalıştırma betiği, UC4'ün çağırdığı komut, job parametreleri, çıkış kodu), step'lerde SQL çalıştıran ortak yardımcılar, iş verisi ve batch metadata DataSource'ları.
 3. **Katmanlar:** bir isteğin controller'dan veriye kadar izlediği yol; her katmanın sorumluluğu ve paket karşılığı. Gerçek bir endpoint üzerinden örnekle.
 4. **Veri erişimi:** `JdbcTemplate` mi `NamedParameterJdbcTemplate` mi; SQL dosyalarının klasör düzeni, adlandırması ve nasıl yüklendiği (hangi sınıf, hangi anahtarla); `RowMapper`'ların yeri; transaction yönetimi; kullanılan şemalar ve veri kaynakları; satır sınırlama için kullanılan sözdizimi.
 5. **Dış bağımlılıklar:** çağrılan servisler, kuyruklar, dosya alışverişi; istemci kodlarının yeri.

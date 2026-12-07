@@ -1,0 +1,51 @@
+KOVAN COPILOT - GENEL EKIP SETI - KURULUM (2026-12-07)
+
+Bu set genel ekiptir: belirli bir urune ozel uzman yok, her projede
+calisir. Icinde 8 agent, retro ve dersler, UC4 donusumu var.
+Ayni projeye baska bir seti (ekstre seti) birlikte kopyalama:
+dosya adlari ayni (sef, kesif ...), biri digerinin uzerine yazar.
+
+KURULUM
+1. Bu zip'i ac.
+2. Icindeki ".github" ve "docs" klasorlerini, calisacagin projenin
+   en ust klasorune (pom.xml'in oldugu yer) kopyala.
+   - ".github" nokta ile basladigi icin gizli gorunebilir:
+     Windows'ta Gorunum > Gizli ogeler.
+   - Projede zaten .github klasoru varsa icine ekle, uzerine yazma.
+     copilot-instructions.md zaten varsa iki dosyayi birlestir.
+3. VS Code'u projenin en ust klasorunde ac (File > Open Folder).
+   Ctrl+Shift+P > "Developer: Reload Window".
+4. Ctrl+Shift+P > "Chat: Open Customizations" > Agents.
+   Workspace altinda 8 agent gorunmeli: sef, kesif, komite, mimar,
+   test-analisti, veri-analisti, test-otomasyon, yazilimci.
+5. Yeni sohbet acarken:
+   - Oturum turu: "Copilot" ("Local" Subat 2027'de kalkiyor).
+   - Calisma yeri: "Current folder". "New worktree" secme: projenin
+     ayri bir kopyasinda calisir, commit etmedigin dosyalar (bu kit
+     dahil) o kopyada olmaz, agent'lar listede gorunmez.
+   - Model: "Auto"da birakma; Claude Sonnet ya da Opus sec
+     (kurum kodu icin onayli olan surumunu).
+6. Agent listesinden "sef"i sec.
+
+SIRAYLA OKU
+- Copilot'u ilk kez kullaniyorsan:      docs/ai/ILK-GUN.md
+- Ilk gercek deneme (ozellik + retro):  docs/ai/ILK-DENEME.md
+  Kontrol listesi ve sonucu proje icerigi yazmadan bildirme bicimi.
+- Ayrintili kullanim, akislar, sorun giderme: docs/ai/KULLANIM.md
+- UC4 job'unu Spring Batch'e tasimak:   docs/ai/uc4-donusum.md
+
+KISACA KIM NE YAPAR
+- Soru sormak icin "kesif"i sec; cevap dosya ve satir atifli gelir,
+  docs/ai/bilgi/ altina not olur. Kod degismez.
+- Hata, ozellik, test senaryosu ve veri talebi, UC4 isi icin "sef"i
+  sec ve isi duz cumleyle anlat: nerede, bugun ne oluyor, ne olmali.
+  Sef isi ekibe dagitir, karar anlarinda durup sana sorar.
+- Mimari fikir icin "komite"yi sec.
+- Her isin sonunda sef retro yazar ve en fazla uc ders adayi sorar.
+  "Kabul" dedigin ders docs/ai/dersler.md dosyasina girer, sonraki
+  islerde okunur. Sef retroyu yazmadiysa: "retro yaz" de.
+- Haftada bir: "sef"e "dersleri gozden gecir" de.
+- Commit ve push her zaman sende; hicbir agent yapmaz.
+
+"/ozellik" gibi komutlar yalnizca "Local" oturumda calisir.
+Her zaman calisan yol: agent'i listeden sec, isi duz cumleyle yaz.

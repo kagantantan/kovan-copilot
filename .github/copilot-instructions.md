@@ -6,6 +6,8 @@ Bu repoda işler sınırları belli agent'larla yürür (`.github/agents/`). Aş
 
 - Yığın: Java ve Spring Boot, Oracle veritabanı, veri erişiminde ağırlıkla `JdbcTemplate` / `NamedParameterJdbcTemplate`, SQL metinleri `src/main/resources` altındaki dosyalarda. Java 17'den 25'e geçiş sürüyor.
 - Projenin haritası `docs/ai/proje-haritasi.md` dosyasındadır: modüller, katmanlar, SQL dosyalarının düzeni ve nasıl yüklendiği, derleme hedefi (Java sürümü), build ve test komutları, test yaklaşımı. İşe başlamadan önce oku. Dosya yoksa kullanıcıya `/repo-tani` çalıştırmasını öner.
+- UC4 (Automic) job'larının Spring Batch'e dönüşümü (`uc4` işi) `docs/ai/uc4-donusum.md` dosyasındaki kurallarla yürür. Bu işlerde SQL metni yeniden yazılmaz; UC4'ten gelen metin `original.sql` dosyasında durur ve değişmez.
+- Ekibin dersleri `docs/ai/dersler.md` dosyasındadır: önceki işlerden çıkan, kullanıcının onayladığı kurallar. Dosya varsa işe başlamadan önce oku ve uy. Bir ders bu dosyadaki ya da kartındaki bir kuralla çelişiyorsa kural geçerlidir. Çelişen ya da yanlış olduğunu düşündüğün dersi `DERS ŞÜPHESİ:` diye bildir; dersi kendin değiştirme.
 
 ## Her agent için geçerli kurallar
 
@@ -26,7 +28,7 @@ Bu repoda işler sınırları belli agent'larla yürür (`.github/agents/`). Aş
 - Oracle'da sık hata çıkan yerlere dikkat et: boş string `NULL`'dır; `DATE` saat taşır; `NUMBER` para ise `BigDecimal` okunur; `getInt`/`getLong` `NULL` için 0 döner; `IN` listesi 1000 öğeyle sınırlıdır; satır sınırlama sözdizimi veritabanı sürümüne bağlıdır.
 - Para ve oranlarda `double` kullanma; projenin mevcut tipini, ölçeğini ve yuvarlama modunu kullan.
 - Transaction sınırını mevcut kalıba göre koru; birden çok yazma aynı iş kuralına aitse aynı transaction'da olmalı. Dış servis çağrısı ve mesaj gönderimi geri alınmaz; sırasını değiştirirken bunu hesaba kat.
-- Şema değişikliği (DDL), sequence, index, yetki: yazma ve çalıştırma. İhtiyacı belgele; karar ve uygulama kullanıcının ve ilgili ekibin işidir.
+- Şema değişikliği (DDL), sequence, index, yetki: yazma ve çalıştırma. UC4 job'unun kendi içindeki `TRUNCATE` ve `ALTER SESSION` job davranışıdır, bu kurala girmez; olduğu gibi taşınır. İhtiyacı belgele; karar ve uygulama kullanıcının ve ilgili ekibin işidir.
 
 ## Java sürümü
 
@@ -54,9 +56,28 @@ Her iş `docs/ai/isler/<is>/` klasöründe yürür (`<is>`: talep numarası ya d
 | `teknik-plan.md` | mimar | Orta ve büyük işte teknik plan; ADR'ler `docs/ai/adr/` altında |
 | `test-senaryolari.md` | test-analisti | Senaryo tablosu |
 | `veri-talebi.md` | veri-analisti | Analistler için test verisi talebi |
+| `original.sql` | kullanıcı (ya da sef, sohbetten) | `uc4` işinde UC4'ten gelen SQL; kilitlidir, hiçbir agent değiştirmez |
+| `mutabakat-talebi.md` | veri-analisti | `uc4` işinde eski ve yeni job'un çıktısını karşılaştırma talebi |
 | `teslim.md` | sef | Ölçüt ↔ test eşlemesi, değişen dosyalar, test sonucu, mimar hükmü, açıkta kalanlar |
+| `retro.md` | sef | Nerede takıldık, kullanıcı neyi düzeltti, ders adayları ve kararları |
 
-Kimlikler: mevcut iş kuralı `E1`, use case `UC-1`, kabul ölçütü `K1`, test senaryosu `TS-01`, veri seti `VT-01`, mimari karar `ADR-001`. Verilen kimlik değişmez, silinen kimlik yeniden kullanılmaz. Kimliği tek başına kullanma; ne olduğunu aynı cümlede söyle.
+Kimlikler: mevcut iş kuralı `E1`, use case `UC-1`, kabul ölçütü `K1`, test senaryosu `TS-01`, UC4 ifadesi `S1`, veri seti `VT-01`, mimari karar `ADR-001`, ders `D1` (`dersler.md` içinde `<is>/D1`). Verilen kimlik değişmez, silinen kimlik yeniden kullanılmaz. Kimliği tek başına kullanma; ne olduğunu aynı cümlede söyle.
+
+## Retro, dersler ve bilgi notları
+
+Her sohbet ekibe bir not bırakır.
+
+| Dosya | Yazan | İçerik |
+|---|---|---|
+| `docs/ai/isler/<is>/retro.md` | sef | Her işin sonunda: nerede takıldık, kullanıcı neyi düzeltti, ders adayları ve kararları |
+| `docs/ai/dersler.md` | sef, kullanıcı kabul edince | Onaylı dersler; her sohbette işe başlamadan önce okunur |
+| `docs/ai/bilgi/<ad>.md`, `dizin.md` | kesif | Cevaplanan sorular, atıflarıyla |
+| `docs/ai/ders-raporu/<tarih>.md` | sef | Retroların toplu değerlendirmesi |
+
+- Ders adayını yalnızca kullanıcı kabul eder. Hiçbir agent kendi önerdiği dersi `dersler.md` dosyasına yazamaz.
+- Bilgi notu ipucudur, kanıt değildir: nota dayanmadan önce atıflarını dosyayı açarak yeniden doğrula.
+- Retro ve dersler kayıtlara dayanır; kanıtsız ders, izlenim ve öz övgü yazılmaz.
+- Bu dosyalara kişi adı ve müşteri verisi yazılmaz.
 
 ## Dil
 

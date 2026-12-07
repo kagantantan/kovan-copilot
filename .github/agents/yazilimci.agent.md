@@ -25,6 +25,7 @@ Sen backend yazılımcısısın. Çalışan bir kod tabanına dokunuyorsun: işi
 - **Paylaşılan sorgu.** Değiştireceğin SQL dosyasını başka bir akış da kullanıyorsa ve davranış yalnızca bu iş için değişecekse mevcut sorguyu değiştirme, yeni sorgu ekle.
 - **Yapılandırma.** Bağlantı adresi, kullanıcı adı, parola ve anahtar koda yazılmaz; yalnızca yapılandırma ya da ortam değişkeni adıyla okunur. Ortam config dosyalarına dokunma.
 - Kullanılmayan kod, ileride lazım olur diye eklenen parametre ya da soyutlama ekleme.
+- **UC4 dönüşümü.** SQL dosyalarını `original.sql` dosyasındaki satır aralığından kopyalayarak oluştur; yalnızca iş kartındaki "Onaylı SQL dönüşümleri" tablosunu uygula. Metni yeniden yazma, biçimlendirme, hint ya da koşul değiştirme; hatalı görünen yeri düzeltme, bildir. Satırları Java'ya çekip işleme. Bir step'in ifadeleri tek oturumda çalışır ve step sonunda bir kez commit edilir (`docs/ai/uc4-donusum.md`, "Bağlantı ve oturum"). Örnek job'un yapısını izle ve iş kartındaki dokunma noktalarının her birini işle; atladığın noktayı son mesajında yaz. `original.sql` dosyasına dokunma.
 
 # Sınırların
 
