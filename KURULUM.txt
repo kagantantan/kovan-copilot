@@ -1,0 +1,70 @@
+KOVAN - SADE SET - KURULUM VE KULLANIM (2026-12-20)
+
+Bu sette agent yok. Isi Copilot'un kendisi yapar (Agent modu).
+Set yalnizca iki sey ekler:
+  1. Kural dosyasi (.github/instructions/kovan.instructions.md):
+     her sohbete kendiliginden girer. Isin ne zaman bitmis sayilacagini
+     ve sinirlari soyler (veritabanina yalnizca sen dokunursun, veri
+     maskeli, commit senin, eski ciktiyi Copilot yazmaz).
+  2. Sinama klasoru (sinama/): eskiye ve yeniye ayni girdiyi verip
+     ciktilari karsilastirir. Sonda ayri bir sohbette kontrol
+     (sinama/KONTROL.md).
+
+KURULUM
+1. Zip'i ac. ".github" ve "sinama" klasorlerini YAZILACAK reponun en
+   ust klasorune kopyala:
+     yerinde is : uzerinde calistigin repo
+     donusum    : yeni (bos) repo; git yoksa "git init"
+   (".github" gizli gorunebilir: Gorunum > Gizli ogeler. Repoda zaten
+    ".github" varsa icine ekle, uzerine yazma.)
+2. Referans repoyu (donusumde ayrica eski repoyu) ayni pencereye ekle:
+   File > Add Folder to Workspace.
+3. Ctrl+Shift+P > "Developer: Reload Window".
+4. Copilot sohbeti: Agent modu; model "Auto" degil, Claude Opus;
+   calisma yeri "New Worktree" degil.
+
+13 Aralik setini bir repoya kopyaladiysan: ".github/agents/kovan.agent.md"
+ve "docs/kovan" klasorunu sil; bu set onlarin yerine gecer.
+
+NE YAZARSIN (ornek)
+  Referans: <klasor>. Is: <bir-iki cumle>.
+  ya da
+  Referans: <klasor>. Kaynak: <klasor>. Bu repoya <ne neye> donustur.
+Gerisini Copilot'a birak; nasil yapacagini kendisi secer.
+
+AKIS
+  oku ve sohbette anlat
+    > ONAY 1: neyi nasil sinayacak (girdi, cikti, eski cikti nereden)
+    > vakalar: girdi + eski cikti
+    > ONAY 2: vaka listesi. Onaylayinca sen commit'le (hakem kilitlenir:
+      sonraki her degisiklik git'te gorunur)
+    > kod > sinama > fark varsa duzelt
+    > teslim: kac vakadan kaci AYNI
+    > YENI sohbet: "sinama/KONTROL.md dosyasindaki talimati uygula."
+
+KENDIN DENEMEK ICIN
+  sinama/vakalar/<ad>/girdi.json koy, test komutunu kos
+  (sinama/BENIOKU.md, "Bu repoda"), sinama/cikti/<ad>/yeni.json'a bak.
+  Ayni klasorde eski.json varsa sinama/rapor/son.csv farki yazar.
+
+BU SETIN GARANTI ETMEDIKLERI
+- Vakalarin kapsamadigi durum sinanmamistir: vaka listesine bak.
+- Veritabanindan okuyan kodu Copilot calistiramaz: kendi ortaminda
+  bir kez kos.
+- Eski cikti sorgusu yanlissa hakem de yanlistir: birkac vakayi
+  bildiginle karsilastir.
+- Copilot onay yerinde durmayabilir: "Dur, onayimi bekle" yaz.
+- Kurallar talimattir, arac engellemez; hakem degisikligini git yakalar.
+
+DENEME SONUCUNU BILDIRIRKEN
+Proje icerigi yazma (dosya, sinif, tablo adi, kod, SQL, ekran
+goruntusu, kurum adi). Su kodlar yeter:
+  S1 Is turu                              yerinde / donusum (ne neye)
+  S2 Iki onay yerinde durdu mu?            evet / hayir
+  S3 Eski cikti hangi yolla alindi?        kod / cagri / kayit
+  S4 Vaka sayisi; kaci AYNI bitti          x / y
+  S5 girdi.json koyup kendin cikti
+     alabildin mi?                         evet / hayir
+  S6 Kontrol sohbeti ne buldu?             yok / x bulgu (y'si gercek)
+  S7 Kendi ortamindaki kosuda fark?        yok / var / kosmadim
+  S8 Sure                                  saat

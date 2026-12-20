@@ -1,0 +1,19 @@
+# Karsilastirma kurallari. Taslagi Copilot onerir; vakalar onaylandiktan
+# sonra yalnizca kullanici degistirir.
+varsayilan:
+  sayi: birebir          # tolerans yok; ondalik sayi olarak karsilastirilir
+  sira_onemli: false     # listeler anahtarla eslesir, sirayla degil
+  yok_say: []            # karsilastirilmayan alanlar: uretilen kimlik, zaman damgasi
+uclar: {}
+tablolar: {}
+# Ornek (sahte adlar):
+# uclar:
+#   "POST /api/v1/<alan>/<islem>":
+#     yok_say: [islemZamani]
+#     liste_anahtari:
+#       kalemler: [sira]
+# tablolar:
+#   <TABLO>:
+#     anahtar: [<KOLON_1>, <KOLON_2>]
+#     yok_say: [ID, CREATE_DATE]
+# Tolerans yalnizca kullanicinin karariyla, alan bazinda eklenir.
